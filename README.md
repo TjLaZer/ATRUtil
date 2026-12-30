@@ -41,7 +41,7 @@ Changes stay in a work copy until you press **Save**. Even so, keep a backup of 
 - Needs an Atari with 48K. Programs that load more files later through `D:` still need a DOS.
 
 <details>
-<summary>All themes, sizes and keys</summary>
+<summary>Click here to see all themes, sizes and keys</summary>
 
 ![Menu theme guide](docs/images/menu-themes.png)
 
