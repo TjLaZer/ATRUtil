@@ -1,0 +1,6 @@
+# line endings
+*.txt text eol=crlf
+*.sh text eol=lf
+*.s text eol=lf
+*.exe binary
+*.png binary

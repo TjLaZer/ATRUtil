@@ -1,0 +1,5 @@
+__pycache__/
+*.o
+source/menu/*.bin
+Thumbs.db
+.DS_Store
