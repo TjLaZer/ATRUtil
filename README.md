@@ -26,7 +26,7 @@ Changes stay in a work copy until you press **Save**. Even so, keep a backup of 
 
 - Creates 90K, 130K, 180K, 360K, 720K and custom sizes.
 - Opens ATR, XFD and DCM. Saves ATR and XFD.
-- Recognizes disks with the wrong extension, such as an XFD named `.atr`.
+- Recognizes disks with the wrong extension, such as an XFD named `.atr`. (Which the old program was netorius for doing if you weren't paying attention!)
 
 ### Bootable menus
 
