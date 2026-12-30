@@ -1,0 +1,91 @@
+AtrUtil 1.14.8 - manual for the added features
+==============================================
+
+DRAG AND DROP
+  Drop one ATR, XFD or DCM file on the window to open it.
+  Drop other files, or several files, to insert them into the directory you
+  are looking at.  Hold Shift while dropping to insert as text.
+  Folders are inserted with everything in them, on SpartaDOS 2.x and MyDOS.
+  Long names are cut to 8.3.  It asks before replacing a file.
+  Drag selected lines out of the list to copy them to the desktop, a folder
+  or another program.  Dragging a line that is not selected takes just that
+  one.  Directories go with everything in them.  Files come out unchanged,
+  like Extract Bin.  Esc cancels.
+  To copy between two disks, run AtrUtil twice and drag from one window to
+  the other.
+  If nothing happens, AtrUtil may be running as administrator: Windows does
+  not allow drops from normal programs then.
+
+VIEW AS
+  Hex, ATASCII text (graphics characters shown, inverse shown as normal), or
+  a listing of a SAVEd Atari BASIC or Turbo BASIC XL program.  Opens in
+  Notepad.  The temporary files are removed when you exit.
+
+DIRECTORIES (SpartaDOS and MyDOS)
+  Double-click a "+" directory (or select it and press View) to open it,
+  double-click "+ .." to go back up.  The path shows after the file name.
+  Extract Bin on a directory copies everything in it.
+  Insert and New Dir work in the directory you are looking at.
+  A directory can only be deleted when it is empty.
+  720 sector Atari DOS and MyDOS disks look the same, so New Dir asks first.
+  Only MyDOS can use directories on those disks.
+
+CONVERT (SpartaDOS 1.x to 2.x)
+  Copies all files, directories, dates and the volume name to a new image
+  and compares them.  The 1.x file is not changed.  Press Save to keep the
+  copy, which is named xxx_SD2.atr.  It does not boot.
+
+DISK FORMATS
+  SpartaDOS 2.x / 3.x, BW-DOS and SpartaDOS X (file system 2.0 and 2.1),
+    128, 256 and 512 bytes per sector, up to 65535 sectors: read and write.
+  SpartaDOS 1.x: read only.  The SpartaDOS X manual advises against writing
+    to 1.1 disks that SpartaDOS 1.1 still has to read.
+  Atari DOS 2.0, DOS 2.5, MyDOS, and KBOOT as before.
+
+360K AND 720K DISKS
+  Use MyDOS, SpartaDOS 2.x / 3.x, SpartaDOS X or BW-DOS.  Atari DOS 2.0 and
+  2.5 cannot use them.  A real 360K drive has to be double sided (XF551); a
+  real 720K drive needs 80 tracks as well.
+
+ADD MENU
+  Makes the disk start with a menu of its files.  Pick one and it loads.  No
+  DOS is needed.  Works on DOS 2, DOS 2.5, MyDOS and SpartaDOS 2.x disks,
+  90K up to 16MB.  It stores a 5K file, MENU.SYS, in the main directory; leave
+  it there.  Files can be added, deleted and sorted afterwards, the menu always
+  reads the directory.  Press Add Menu again to change the title, the
+  theme or the sizes.  The preview shows the first page as it will look.
+  All themes are in docs/images/menu-themes.png.
+  A large title has 20 letters on a line; a longer one is put on two lines.
+  Items on a page: small 36, tall 18, wide 18, large 9.
+
+  Letter or number   load that file, or open that directory
+  Arrows / joystick  move          RETURN / fire / START  choose
+  SPACE or >         next page     <                      page before
+  ESC or BACKSPACE   back out of a directory
+  SELECT             next theme, until the disk is started again
+
+  .SYS files are not listed (nor .DOS on SpartaDOS disks).
+  BASIC is switched off on XL/XE.  On a 400/800 take the BASIC cartridge out.
+  RESET goes back to the menu unless the program does something else with it.
+  Needs 48K.  While a program loads, the menu's loader is at $0700-$09FF
+  ($0AFF on SpartaDOS disks).  If the program loads there, the loader moves to
+  $0400-$05FF and $03C0-$03E7 (on SpartaDOS disks also $0100-$017F).  Only
+  programs that load into both places need a DOS, and Add Menu names any it
+  finds in the main directory.  Programs that load more files later through D:
+  need a DOS too.
+  Menus made with older versions keep working.  Press Add Menu to update them.
+
+WRITE DOS
+  Copies the DOS from a boot disk (ATR) of yours onto the open disk: boot
+  sectors plus DOS.SYS and DUP.SYS, or the .DOS file on SpartaDOS disks.
+  DOS 2 kinds go on DOS 2 / MyDOS disks, SpartaDOS and BW-DOS on SpartaDOS
+  disks.  Do it before adding files, DOS.SYS has to be near the start.
+  A disk starts either the menu or a DOS, whichever was put on last.
+  Not possible: SpartaDOS X (it is a cartridge), SpartaDOS 1.x, Atari DOS 3,
+  DOS 4 and DOS XE (AtrUtil cannot read those disks).
+
+LIMITS
+  SpartaDOS disks made here are data disks: the boot sectors only print a
+    message.  To make a boot disk, format it with SpartaDOS itself.
+  Sort and Shrink are still MyDOS only.  DCM images can be opened, not saved.
+  Changes are kept in a work copy until you press Save.
